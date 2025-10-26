@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>iPhone Product Page</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous" />
+  <style>
+    /* Custom styles for the product page */
+    .product-image-container img {
+      width: 100%;
+      max-width: 400px;
+      height: auto;
+      transition: opacity 0.3s ease-in-out;
+    }
+
+    /* Styles for the thumbnail buttons */
+    .thumbnail-button img {
+      height: 5rem; /* Slightly smaller thumbnails for a cleaner look */
+      width: auto;
+      border: 1px solid #ddd; /* Add a slight border to thumbnails */
+      border-radius: 5px;
+      padding: 3px;
+    }
+    .thumbnail-button {
+      border: none;
+      background: none;
+      padding: 0;
+      margin: 5px; /* Spacing between thumbnails */
+      cursor: pointer;
+    }
+
+    /* Style for the active thumbnail could be added here if you want visual feedback */
+  </style>
+</head>
+
+<body>
+  <div class="container mt-5">
+    <div class="row">
+
+      <div class="col-md-6 text-center">
+        <h1 class="mb-4 d-md-none">iPhone Product Details</h1> <div class="product-image-container">
+          <img id="main-image" src="images/iphone-1.jpg" alt="Selected Iphone" class="img-fluid" />
+        </div>
+
+        <div class="d-flex justify-content-center mt-3 mb-4">
+          <button class="thumbnail-button mx-1" onclick="updatePhoneDisplay('iphone1')">
+            <img src="images/iphone-1.jpg" alt="iphone 1 thumbnail" />
+          </button>
+          <button class="thumbnail-button mx-1" onclick="updatePhoneDisplay('iphone2')">
+            <img src="images/iphone-2.jpg" alt="iphone 2 thumbnail" />
+          </button>
+          <button class="thumbnail-button mx-1" onclick="updatePhoneDisplay('iphone3')">
+            <img src="images/iphone-3.jpg" alt="iphone 3 thumbnail" />
+          </button>
+          <button class="thumbnail-button mx-1" onclick="updatePhoneDisplay('iphone4')">
+            <img src="images/iphone-4.jpg" alt="iphone 4 thumbnail" />
+          </button>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <h1 class="mb-3 d-none d-md-block">iPhone 13 / 14 Pro Series</h1> <hr>
+        
+        <p class="lead">Model & Color Selected:</p>
+        <h3 id="product-name" class="fw-bold">iPhone 13 Pro</h3>
+        <p id="phone-details" class="fs-5">
+          Color: <span class="fw-semibold">Graphite</span>
+        </p>
+
+        <hr>
+
+        <div class="my-4">
+          <h2 id="product-price" class="text-danger">
+            Rs. 9999.99
+          </h2>
+          <span class="text-muted">In Stock</span>
+        </div>
+
+        <div class="d-grid gap-2">
+          <button class="btn btn-primary btn-lg" type="button">
+            Add to Cart
+          </button>
+          <button class="btn btn-outline-secondary" type="button">
+            Add to Wishlist
+          </button>
+        </div>
+
+        <hr>
+
+        <div class="mt-4">
+          <h5>Product Overview</h5>
+          <p class="text-muted">
+            Lorem ipsum dolor sit amet.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Phone Details
+    let phoneData = {
+      iphone1: { src: 'images/iphone-1.jpg', name: 'iPhone 13 Pro', color: 'Graphite', price: '$9999.99' },
+      iphone2: { src: 'images/iphone-2.jpg', name: 'iPhone 13 Pro', color: 'Sierra Blue', price: '$9999.70' },
+      iphone3: { src: 'images/iphone-3.jpg', name: 'iPhone 14', color: 'Midnight', price: 'Rs. 9999.30' },
+      iphone4: { src: 'images/iphone-4.jpg', name: 'iPhone 14', color: 'Starlight', price: 'Rs. 9999.60' },
+    };
+
+    // main image and details elements
+    let mainImage = document.getElementById('main-image');
+    let phoneDetails = document.getElementById('phone-details');
+    let productName = document.getElementById('product-name');
+    let productPrice = document.getElementById('product-price');
+
+
+    // click function
+    function updatePhoneDisplay(phoneId) {
+      let selectedPhone = phoneData[phoneId];
+
+      // Update the main image source and alt text
+      mainImage.src = selectedPhone.src;
+      mainImage.alt = selectedPhone.name + ' ' + selectedPhone.color;
+
+      // Update the descriptive text elements (Modified to target new structure)
+      productName.textContent = selectedPhone.name; 
+      phoneDetails.innerHTML = `Color: <span class="fw-semibold">${selectedPhone.color}</span>`;
+      productPrice.textContent = selectedPhone.price; 
+    }
+  </script>
+</body>
+
+</html>
